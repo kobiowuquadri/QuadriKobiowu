@@ -1,39 +1,34 @@
-import React from 'react'
-import Header from '../../components/Header/Header'
-import Hero from '../../components/Hero/Hero'
-import AboutMe from '../../components/About/About'
-import Projects from '../../components/Projects/Projects'
-import Experience from '../../components/Experience/Experience'
-import Skills from '../../components/Skills/Skills'
-import Services from '../../components/Services/Services'
-import Collaboration from '../../components/Collaboration/Collaboration'
-import Contact from '../../components/Contact/Contact'
-import Footer from '../../components/Footer/Footer'
-import ScrollToTop from '../../components/ScrollToTop/ScrollToTop'
-import SectionArrow from '../../components/SectionArrow/SectionArrow'
+import Hero from '../../components/Hero/Hero';
+import About from '../../components/About/About';
+import Projects from '../../components/Projects/Projects';
+import Experience from '../../components/Experience/Experience';
+import Skills from '../../components/Skills/Skills';
+import Services from '../../components/Services/Services';
+import Contact from '../../components/Contact/Contact';
+import { Link } from 'react-router-dom';
+import { blogPosts } from '../../data/blogData';
 
-function Home() {
+export default function Home() {
   return (
-    <div>
-      <Header />
+    <main>
       <Hero />
-      <AboutMe />
-      <SectionArrow targetId="projects" label="Projects" className="bg-secondary-bg" />
-      <Projects />
-      <SectionArrow targetId="experience" label="Experience" className="bg-primary-bg" />
-      <Experience />
-      <SectionArrow targetId="services" label="Services" className="bg-primary-bg" />
       <Services />
-      <SectionArrow targetId="skills" label="Skills" className="bg-secondary-bg" />
+      <Projects />
+      <About />
+      <Experience />
       <Skills />
-      <SectionArrow targetId="collaboration" label="Collaborate" className="bg-primary-bg" />
-      <Collaboration />
-      <SectionArrow targetId="contact" label="Contact" className="bg-secondary-bg" />
+      <section className="section-block">
+        <div className="shell">
+          <div className="section-heading">
+            <div><p className="eyebrow"><span className="eyebrow-line" />From the blog</p><h2 className="section-title">Engineering notes</h2></div>
+            <Link to="/blog" className="text-link">All articles</Link>
+          </div>
+          <div className="note-list">
+            {blogPosts.map((post) => <Link key={post.slug} to={`/blog/${post.slug}`}><span className="note-category">{post.category}</span><h3>{post.title}</h3><span className="note-read">Read article</span></Link>)}
+          </div>
+        </div>
+      </section>
       <Contact />
-      <Footer />
-      <ScrollToTop />
-    </div>
-  )
+    </main>
+  );
 }
-
-export default Home

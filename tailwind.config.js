@@ -7,16 +7,16 @@ export default {
   theme: {
     extend: {
       fontFamily: {
-        'sans': ['Poppins', 'ui-sans-serif', 'system-ui', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'Roboto', 'Helvetica Neue', 'Arial', 'Noto Sans', 'sans-serif', 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji'],
-        'poppins': ['Poppins', 'sans-serif'],
+        'sans': ['DM Sans', 'Segoe UI', 'sans-serif'],
+        'mono': ['IBM Plex Mono', 'Consolas', 'monospace'],
       },
       colors: {
-        'primary-bg': '#050505',
-        'secondary-bg': '#111111',
-        'accent': '#E6D5B8',
-        'primary-text': '#E6D5B8',
-        'secondary-text': '#9CA3AF',
-        'border-color': '#222222',
+        'primary-bg': '#101211',
+        'secondary-bg': '#191b1b',
+        'accent': '#99c5ff',
+        'primary-text': '#f2f3f1',
+        'secondary-text': '#aeb4b3',
+        'border-color': '#303434',
       },
     },
   },

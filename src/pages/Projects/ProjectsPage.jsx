@@ -1,7 +1,5 @@
 import React, { useMemo, useState } from 'react';
-import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import { FaArrowLeft } from 'react-icons/fa';
 import { projects } from '../../data/projectsData';
 import { ProjectCard } from '../../components/Projects/Projects';
 
@@ -69,35 +67,27 @@ const ProjectsPage = () => {
 
   return (
     <main className="min-h-screen bg-primary-bg text-primary-text pb-20">
-      <nav className="px-6 py-6 md:px-12">
-        <Link
-          to="/"
-          className="inline-flex items-center gap-2 text-secondary-text transition-colors duration-300 hover:text-accent"
-        >
-          <FaArrowLeft /> Back to Home
-        </Link>
-      </nav>
-
-      <section className="container mx-auto px-4 pt-8">
+      <section className="shell pt-16">
         <motion.div
-          className="mx-auto mb-12 max-w-4xl text-center"
+          className="mb-10 max-w-4xl"
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5 }}
         >
-          <p className="mb-4 font-mono text-sm uppercase tracking-widest text-accent">Selected Work</p>
-          <h1 className="mb-5 text-4xl font-bold font-poppins md:text-6xl">All Projects</h1>
-          <p className="mx-auto max-w-2xl text-base leading-relaxed text-secondary-text sm:text-lg">
+          <p className="eyebrow mb-4"><span className="eyebrow-line" />Portfolio</p>
+          <h1 className="mb-5 text-5xl font-semibold tracking-tighter md:text-7xl">Projects<span className="text-accent">.</span></h1>
+          <p className="max-w-2xl text-base leading-relaxed text-secondary-text sm:text-lg">
             A broader look at products, platforms, mobile apps, backend systems,
             websites, and community work I have built or contributed to.
           </p>
         </motion.div>
 
-        <div className="mb-10 flex flex-wrap justify-center gap-3">
+        <div className="mb-10 flex flex-wrap gap-3" role="group" aria-label="Filter projects">
           {filters.map((filter) => (
             <button
               key={filter}
               type="button"
+              aria-pressed={activeFilter === filter}
               onClick={() => setActiveFilter(filter)}
               className={`rounded-full border px-4 py-2 text-sm font-mono transition-colors duration-300 ${
                 activeFilter === filter
@@ -110,9 +100,9 @@ const ProjectsPage = () => {
           ))}
         </div>
 
-        <div className="grid md:grid-cols-2 gap-8 lg:gap-12">
-          {filteredProjects.map((project, index) => (
-            <ProjectCard key={project.id} project={project} index={index} />
+        <div className="project-grid">
+          {filteredProjects.map((project) => (
+            <ProjectCard key={project.id} project={project} />
           ))}
         </div>
       </section>

@@ -2,17 +2,21 @@
 @tailwind components;
 @tailwind utilities;
 
-html {
-    scroll-behavior: smooth;
-    scroll-padding-top: 88px;
+:root {
+  color-scheme: dark;
+  --bg: #101211;
+  --panel: #191b1b;
+  --ink: #f2f3f1;
+  --muted: #aeb4b3;
+  --blue: #99c5ff;
+  --line: #303434;
+  --mono: 'IBM Plex Mono', Consolas, ui-monospace, monospace;
+  font-family: 'DM Sans', 'Segoe UI', sans-serif;
 }
-
-body {
-    font-family: 'Poppins', sans-serif;
-}
-
+html { scroll-padding-top: 92px; background: var(--bg); }
+body { margin: 0; color: var(--ink); background: var(--bg); font-family: 'DM Sans', 'Segoe UI', sans-serif; }
+::selection { background: #97c3f5; color: #111820; }
+:focus-visible { outline: 2px solid var(--blue); outline-offset: 4px; }
 @media (prefers-reduced-motion: reduce) {
-    html {
-        scroll-behavior: auto;
-    }
+  *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; transition-duration: .01ms !important; }
 }
