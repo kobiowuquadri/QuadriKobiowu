@@ -4,9 +4,9 @@ Personal portfolio website for Quadri Kobiowu, a backend-focused Software Engine
 
 ## Overview
 
-This website showcases selected software engineering work, services, experience, skills, collaboration availability, and contact details.
+This website showcases software projects, engineering capabilities, open-source contributions, hackathon participation, academic recognition, and an engineering blog.
 
-The homepage project section is configured to show the first 6 projects from `src/data/projectsData.js`. A `See More Projects` button links to:
+The homepage shows the first six entries in `src/data/projectsData.js`. The project archive is at:
 
 ```txt
 /projects
@@ -14,7 +14,7 @@ The homepage project section is configured to show the first 6 projects from `sr
 
 That page shows all projects, including projects outside the homepage limit, and includes filters for project type.
 
-Each project card has its own `Read More` link that opens a dedicated project details page using:
+Each project card links to its case study at:
 
 ```txt
 /project/:id
@@ -88,6 +88,12 @@ Each project supports fields such as:
 - `features`
 - `contributions`
 - `highlight`
+
+## Blog
+
+Article content lives in `src/data/blogData.js`. Each entry has a unique slug, category, title, summary, introduction, article sections, and a reference. The homepage, the topic filters on `/blog`, and the reading time all use this data. Individual articles are available at `/blog/:slug`.
+
+The Vercel rewrites in `vercel.json` let visitors open article and project URLs directly.
 
 ## CV
 
