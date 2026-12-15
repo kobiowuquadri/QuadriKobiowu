@@ -4,8 +4,8 @@ import { FiGithub, FiMail, FiMenu, FiTerminal, FiX } from 'react-icons/fi';
 
 const links = [
   { name: 'Overview', to: '/#overview' },
-  { name: 'Projects', to: '/#projects' },
   { name: 'About', to: '/#about' },
+  { name: 'Projects', to: '/#projects' },
   { name: 'Blog', to: '/blog' },
 ];
 

@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { FiBookOpen, FiBox, FiFolder, FiLayers, FiMapPin } from 'react-icons/fi';
+import { FiBox, FiFolder, FiLayers, FiMapPin, FiUser } from 'react-icons/fi';
 import EngineeringDrawing from '../EngineeringDrawing/EngineeringDrawing';
 import { useBirthday } from '../Birthday/BirthdayContext';
 
@@ -16,7 +16,7 @@ export default function Hero() {
           <p className="hero-description">I build reliable backend systems, ship web and mobile products, and help businesses secure the platforms they run on.</p>
           <div className="hero-actions">
             <Link to="/#projects" className="button button-blue"><FiFolder aria-hidden="true" />Explore my work</Link>
-            <Link to="/blog" className="button button-dark"><FiBookOpen aria-hidden="true" />Read the blog</Link>
+            <Link to="/#about" className="button button-dark"><FiUser aria-hidden="true" />About me</Link>
           </div>
           <div className="hero-meta">
             <span><FiMapPin aria-hidden="true" />Nigeria, UTC+1</span><i aria-hidden="true" />

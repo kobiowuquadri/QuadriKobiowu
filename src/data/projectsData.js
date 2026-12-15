@@ -39,8 +39,46 @@ import sandlinkDesktopImg from '../assets/sandlink-website-desktop.png';
 import sandlinkMobileHeroImg from '../assets/sandlink-website-mobile-hero.png';
 import sandlinkAppOnboardingImg from '../assets/sandlink-app-onboarding.png';
 import sandlinkAppHomeImg from '../assets/sandlink-app-home.png';
+import uiGistDesktopImg from '../assets/uigist-website-desktop.png';
+import sabiiqDesktopImg from '../assets/sabiiq-website-desktop.png';
 
 export const projects = [
+    {
+        id: "ui-gist",
+        title: "UI Gist",
+        category: "Web Platform",
+        shortDescription: "A campus platform for University of Ibadan students to discover events, live inter-hall scores, marketplace listings, rooms, opportunities, and the campus map.",
+        fullDescription: "I founded UI Gist to bring what is happening at the University of Ibadan into one place for students. The platform covers campus events and tickets, live inter-hall scores, a student marketplace, rooms, opportunities, and a campus map.",
+        problem: "Students need an easier way to find campus events, useful opportunities, accommodation, and other student services in one place.",
+        impact: "Brings campus information and student services together in one accessible platform.",
+        image: uiGistDesktopImg,
+        gallery: [uiGistDesktopImg],
+        galleryOrientations: ["landscape"],
+        liveLink: "https://www.uigist.com/",
+        technologies: ["Next.js"],
+        role: "Founder",
+        features: ["Campus events and tickets", "Live inter-hall scores", "Student marketplace", "Rooms and opportunities", "Campus map"],
+        contributions: ["Founded UI Gist"],
+        highlight: "Everything happening at the University of Ibadan, in one place."
+    },
+    {
+        id: "sabiiq",
+        title: "SabiIQ",
+        category: "Web Platform",
+        shortDescription: "Exam preparation platform for Nigerian students with CBT practice, AI explanations, offline-first learning, and performance analytics.",
+        fullDescription: "I founded SabiIQ to help Nigerian students prepare for JAMB, WAEC, and school exams. Students can practice timed past questions, learn from AI explanations, and track topics that need more work.",
+        problem: "Students preparing for Nigerian exams need practical ways to rehearse timed questions and understand where they need to improve.",
+        impact: "Combines exam practice, explanations, and progress tracking in one learning experience.",
+        image: sabiiqDesktopImg,
+        gallery: [sabiiqDesktopImg],
+        galleryOrientations: ["landscape"],
+        liveLink: "https://www.sabiiq.com/",
+        technologies: ["Next.js"],
+        role: "Founder",
+        features: ["Timed CBT practice", "AI explanations", "Offline-first learning", "Performance analytics"],
+        contributions: ["Founded SabiIQ"],
+        highlight: "Exam preparation built around practice, understanding, and progress."
+    },
     {
         id: "myestateng",
         title: "MyEstateNG",

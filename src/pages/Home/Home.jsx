@@ -12,11 +12,11 @@ export default function Home() {
   return (
     <main>
       <Hero />
-      <Services />
-      <Projects />
       <About />
-      <Experience />
+      <Projects />
+      <Services />
       <Skills />
+      <Experience />
       <section className="section-block">
         <div className="shell">
           <div className="section-heading">
