@@ -1,7 +1,7 @@
 import EngineeringDrawing from '../EngineeringDrawing/EngineeringDrawing';
 
 const services = [
-  { variant: 'backend', title: 'Backend systems', description: 'APIs, queues, and payment workflows that handle retries and keep records consistent.', tags: ['Node.js', 'PostgreSQL', 'Redis'] },
+  { variant: 'backend', title: 'Backend systems', description: 'APIs, queues, and payment workflows that handle retries and keep records consistent.', tags: ['Go', 'Node.js', 'PostgreSQL', 'Redis'] },
   { variant: 'security', title: 'Platform security', description: 'Access controls, scoped permissions, and audit trails for businesses adopting AI tools.', tags: ['Authorization', 'AI security'] },
   { variant: 'linux', title: 'Linux & infrastructure', description: 'Linux environments, reverse proxies, and deployment workflows for production services.', tags: ['Linux', 'Docker', 'Nginx'] },
   { variant: 'product', title: 'Web & mobile products', description: 'Marketplaces, dashboards, and mobile apps that connect customers and operators to the same backend.', tags: ['React', 'React Native', 'Flutter'] },

@@ -23,10 +23,10 @@ Each project card links to its case study at:
 Current homepage project flow:
 
 ```txt
-MyEstateNG -> SandLink Marketplace -> Rekrutklin Mobile App -> SafeNaija -> ImprexiTrak -> GFB Strategic Consulting Limited Website
+UI Gist -> SabiIQ -> MyEstateNG -> SandLink Marketplace -> Rekrutklin Mobile App -> Kodelift
 ```
 
-Kodelift, Pagia, Cyberblock, Modules, YACSN, Code Vortex Academy, and Siraj remain in the project data and appear on the `/projects` page even though they are outside the 6-card homepage limit.
+The full project list continues with GFB Strategic Consulting, ImprexiTrak, and SafeNaija.
 
 ## Tech Stack
 

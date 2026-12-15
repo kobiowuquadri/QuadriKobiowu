@@ -1,11 +1,9 @@
-import { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { FiBox, FiFolder, FiLayers, FiMapPin, FiUser } from 'react-icons/fi';
-import EngineeringDrawing from '../EngineeringDrawing/EngineeringDrawing';
+import { FiFolder, FiMapPin, FiUser } from 'react-icons/fi';
+import PlatformExplorer from './PlatformExplorer';
 import { useBirthday } from '../Birthday/BirthdayContext';
 
 export default function Hero() {
-  const [exploded, setExploded] = useState(true);
   const { isBirthday, age, openCelebration } = useBirthday();
   return (
     <section id="overview" className="hero-section" aria-labelledby="hero-title">
@@ -24,16 +22,7 @@ export default function Hero() {
           </div>
           {isBirthday && <button className="birthday-link" onClick={openCelebration}>I’m {age} today. Celebrate with me!</button>}
         </div>
-        <figure className="blueprint">
-          <figcaption className="blueprint-bar"><span><FiLayers aria-hidden="true" />Platform architecture</span><span className="drawing-type">Isometric view</span></figcaption>
-          <div className="blueprint-canvas" role="img" aria-label={exploded ? 'Exploded view of the API gateway, service layer and storage in a platform stack.' : 'The gateway, service layer and storage fitted together into a compact platform stack.'}>
-            <EngineeringDrawing variant="platform" exploded={exploded} />
-          </div>
-          <div className="drawing-controls" role="group" aria-label="Architecture diagram view">
-            <button type="button" onClick={() => setExploded(true)} aria-pressed={exploded}><FiLayers aria-hidden="true" />Exploded</button>
-            <button type="button" onClick={() => setExploded(false)} aria-pressed={!exploded}><FiBox aria-hidden="true" />Assembled</button>
-          </div>
-        </figure>
+        <PlatformExplorer />
       </div>
     </section>
   );

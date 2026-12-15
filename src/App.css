@@ -37,15 +37,38 @@
 .hero-meta a:hover { color: var(--ink); }
 .availability-dot { width: 6px; height: 6px; background: #91b79d; border-radius: 50%; }
 .birthday-link { color: var(--blue); text-decoration: underline; margin-top: 12px; }
-.blueprint { margin: 0; position: relative; overflow: hidden; background: radial-gradient(ellipse at 52% 57%,#263037 0%,#1b2022 43%,#191d1e 76%); border: 1px solid #343b3c; border-radius: 10px; isolation: isolate; }
-.blueprint-bar { justify-content: space-between; gap: 10px; padding: 15px 18px 0; position: relative; z-index: 1; font: .75rem/1.45 var(--mono); }
+.blueprint { margin: 0; min-width: 0; position: relative; overflow: hidden; background: #14191d; border: 1px solid #38434b; border-radius: 10px; isolation: isolate; }
+.blueprint-bar { justify-content: space-between; gap: 10px; padding: 12px 16px; border-bottom: 1px solid #303a41; font: .75rem/1.45 var(--mono); }
 .blueprint-bar > span:first-child { gap: 8px; color: #c6cdcd; }
 .blueprint-bar svg { color: var(--blue); font-size: 15px; }
 .drawing-type { color: #99a5a8; }
-.blueprint-canvas { margin: -1px 0 -4px; position: relative; }
+.blueprint-canvas { position: relative; perspective: 900px; background: radial-gradient(ellipse at 50% 50%, #2a3844, #192025 60%, #14191d); }
+.blueprint-stage { position: relative; }
 .engineering-drawing { display: block; width: 100%; height: auto; }
-.drawing-controls { display: inline-flex; margin: 0 0 14px 16px; padding: 3px; background: #151819; border: 1px solid #39403f; border-radius: 5px; }
-.drawing-controls button { gap: 5px; font: .72rem/1.4 var(--mono); border-radius: 3px; padding: 5px 8px; color: #aab4b6; }
+.platform-board { cursor: pointer; transition: transform 550ms ease, filter 200ms; }
+.platform-board.is-active { filter: drop-shadow(0 0 4px color-mix(in srgb, var(--layer-color) 55%, transparent)); }
+.layer-label { position: absolute; transform: translateY(-50%); transition: top 550ms ease; min-height: 30px; padding: 3px 8px; border: 1px solid #424d54; border-radius: 4px; background: #151b20; color: #cbd2d6; font: .72rem/1.35 var(--mono); }
+.label-left { left: 3%; }
+.label-right { right: 3%; }
+.layer-label[aria-pressed=true], .layer-label:hover { color: var(--layer-color); border-color: var(--layer-color); }
+.trace-route { filter: drop-shadow(0 0 3px var(--signal)); }
+.trace-packet { stroke-dasharray: 4 106; stroke-dashoffset: -96; }
+@media (prefers-reduced-motion: no-preference) {
+  .trace-packet { animation: send-packet 820ms ease-in-out both; }
+  @keyframes send-packet { from { stroke-dashoffset: 4; } to { stroke-dashoffset: -96; } }
+}
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .blueprint-stage { transform: rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg)); transition: transform 160ms ease-out; }
+  .platform-board:hover { filter: drop-shadow(0 0 5px var(--layer-color)); }
+}
+.blueprint-panel { border-top: 1px solid #303a41; padding: 12px 16px 14px; }
+.blueprint-readout { border-left: 2px solid var(--signal); padding-left: 10px; margin-bottom: 12px; font-size: .83rem; line-height: 1.45; color: var(--muted); }
+.blueprint-readout strong { display: block; font: 600 .78rem/1.5 var(--mono); color: var(--signal); }
+.blueprint-actions { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
+.drawing-controls { display: inline-flex; padding: 2px; background: #151819; border: 1px solid #39403f; border-radius: 5px; }
+.drawing-controls button { gap: 5px; font: .72rem/1.4 var(--mono); border-radius: 3px; min-height: 30px; padding: 4px 7px; color: #aab4b6; }
+.trace-trigger { display: inline-flex; align-items: center; gap: 7px; min-height: 36px; border-radius: 5px; padding: 5px 10px; background: var(--blue); color: #102033; font: 600 .74rem/1.4 var(--mono); }
+.trace-trigger:hover { background: #c1ddff; }
 .drawing-controls button[aria-pressed=true] { background: #2c3a49; color: #c2deff; }
 .drawing-controls button:hover { color: white; }
 .section-block { padding: clamp(48px,5.5vw,84px) 0; border-bottom: 1px solid var(--line); }

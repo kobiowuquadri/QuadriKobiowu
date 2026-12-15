@@ -1,4 +1,5 @@
 import { useId } from 'react';
+import { platformLayers } from './platformLayers';
 
 // All geometry uses the same isometric projection so the circuit traces sit on the boards.
 const point = ([x, y, z]) => [x - y, (x + y) * 0.48 - z];
@@ -42,32 +43,41 @@ function chip(x, y, z, size, palette = graphite) {
   );
 }
 
-function platform(exploded) {
-  const layer = (offset) => ({ transform: `translateY(${exploded ? 0 : offset}px)`, transition: 'transform 550ms ease' });
+function platform(exploded, activeLayer) {
+  const board = (id) => ({
+    'data-layer': id,
+    className: `platform-board${id === activeLayer ? ' is-active' : ''}`,
+    style: { '--layer-color': platformLayers[id].color, transform: `translateY(${exploded ? 0 : platformLayers[id].fold}px)` },
+  });
   return (
     <g transform="translate(288 277)">
       {trace([[-120, -76, 0], [114, -76, 0], [114, 96, 0], [-120, 96, 0], [-120, -76, 0]], '#55616c', true)}
       {exploded && corners(-71, -68, 0, 142, 136).map(([x, y], i) => trace([[x, y, 0], [x, y, 138]], '#616e77', true, i))}
-      {block(-79, -74, 0, 158, 148, 7, circuit)}
-      {block(-76, -71, 8, 152, 142, 14, graphite)}
-      {sequence(13, (i) => trace([[-69 + i * 6, 71, 11], [-69 + i * 6, 71, 17]], '#74818a', false, i))}
-      {sequence(3, (i) => block(43 + i * 8, 70, 13, 4, 2, 2, blue, i))}
-      <g style={layer(38)}>
+      <g {...board('storage')}>
+        {block(-79, -74, 0, 158, 148, 7, circuit)}
+        {block(-76, -71, 8, 152, 142, 14, graphite)}
+        {sequence(13, (i) => trace([[-69 + i * 6, 71, 11], [-69 + i * 6, 71, 17]], '#74818a', false, i))}
+        {sequence(3, (i) => block(43 + i * 8, 70, 13, 4, 2, 2, blue, i))}
+        {trace([[-76,71,9],[76,71,9],[76,-71,9]], 'var(--layer-color)')}
+      </g>
+      <g {...board('cache')}>
         {block(-79, -74, 56, 158, 148, 5, navy)}
         {block(-79, -74, 62, 158, 148, 9, circuit)}
         {sequence(4, (i) => block(-60 + i * 31, 16, 71, 24, 31, 4, i === 2 ? navy : slate, i))}
         {sequence(5, (i) => trace([[-57, -55 + i * 5, 72], [-24 + i * 5, -55 + i * 5, 72], [-12 + i * 5, -43 + i * 5, 72], [-12 + i * 5, 4, 72]], '#6a7b84', false, i))}
         {block(26, -51, 71, 30, 23, 4, slate)}
+        {trace([[-79,74,61],[79,74,61],[79,-74,61]], 'var(--layer-color)')}
       </g>
-      <g style={layer(72)}>
+      <g {...board('service')}>
         {block(-79, -74, 114, 158, 148, 7, graphite)}
         {block(-75, -70, 121, 150, 140, 2, circuit)}
         {sequence(6, (i) => trace([[-65, 15 + i * 6, 124], [-34 + i * 4, 15 + i * 6, 124], [-23 + i * 4, 4 + i * 6, 124], [31 + i * 4, 4 + i * 6, 124]], '#647684', false, i))}
         {sequence(4, (i) => block(28, -54 + i * 16, 123, 26, 10, 3, i === 1 ? navy : slate, i))}
         {chip(-48, -48, 124, 53, graphite)}
         {sequence(6, (i) => block(-58 + 14 * i, 49, 123, 8, 6, 2, slate, i))}
+        {trace([[-79,74,120],[79,74,120],[79,-74,120]], 'var(--layer-color)')}
       </g>
-      <g style={layer(121)}>
+      <g {...board('gateway')}>
         {chip(-38, -38, 190, 76, navy)}
         {block(-32, -32, 196, 64, 64, 5, blue)}
         <g fill="none" stroke="#e3f1ff" strokeWidth="2.6" strokeLinejoin="round" strokeLinecap="square">
@@ -156,8 +166,38 @@ function product() {
 
 const drawings = { backend, security, linux, product };
 
-/** @param {{ variant: 'platform' | 'backend' | 'security' | 'linux' | 'product', exploded?: boolean }} props */
-export default function EngineeringDrawing({ variant, exploded = true }) { // eslint-disable-line react/prop-types -- props documented above
+function platformOverlay(exploded, activeLayer, traceFrom) {
+  const port = (layer) => [layer.port[0], layer.port[1] + (exploded ? 0 : layer.fold)];
+  let route;
+  if (traceFrom && activeLayer) {
+    const [sx, sy] = port(platformLayers[traceFrom]);
+    const [ex, ey] = port(platformLayers[activeLayer]);
+    // Route along the isometric plane, then drop vertically to the receiving board.
+    const bendY = sy + Math.abs(ex - sx) * 0.24;
+    route = `M ${sx} ${sy} L ${(sx + ex) / 2} ${bendY} V ${ey + Math.abs(ex - sx) * 0.24} L ${ex} ${ey}`;
+  }
+  return (
+    <g pointerEvents="none">
+      {Object.entries(platformLayers).map(([id, layer]) => {
+        const [x, y] = port(layer);
+        const left = layer.side === 'left';
+        const labelY = layer.labelY + (exploded ? 0 : layer.fold);
+        return <g key={id} stroke={layer.color} opacity={activeLayer === id ? 1 : 0.6}>
+          <path d={`M ${x} ${y} L ${x + (left ? -26 : 26)} ${labelY} H ${left ? 68 : 517}`} fill="none" />
+          <circle cx={x} cy={y} r="3" fill={layer.color} />
+          {activeLayer === id && <circle cx={x} cy={y} r="6" fill="none" />}
+        </g>;
+      })}
+      {route && <g key={traceFrom + activeLayer} className="trace-route" fill="none" strokeLinecap="round">
+        <path d={route} stroke="var(--signal)" strokeWidth="1.6" strokeDasharray="3 4" />
+        <path className="trace-packet" d={route} pathLength="100" stroke="#fff" strokeWidth="3.5" />
+      </g>}
+    </g>
+  );
+}
+
+/** @param {{ variant: 'platform' | 'backend' | 'security' | 'linux' | 'product', exploded?: boolean, activeLayer?: keyof typeof platformLayers, traceFrom?: keyof typeof platformLayers, onSelectLayer?: (id: string) => void }} props */
+export default function EngineeringDrawing({ variant, exploded = true, activeLayer, traceFrom, onSelectLayer }) { // eslint-disable-line react/prop-types -- props documented above
   const grid = useId().replace(/:/g, '');
   const hero = variant === 'platform';
   const wide = variant === 'backend' || variant === 'product';
@@ -171,14 +211,15 @@ export default function EngineeringDrawing({ variant, exploded = true }) { // es
         </pattern>
       </defs>
       <rect width="100%" height="100%" fill={`url(#${grid})`} />
-      {hero ? platform(exploded) : drawings[variant]()}
-      {hero && exploded && <g className="drawing-annotations" fill="#b2c2d3" fontFamily="monospace" fontSize="12">
-        <g fill="none" stroke="#8a9daa" strokeWidth="1">
-          <path d="m353 78 31 -21h38" /><path d="m150 165 -20 -13H46" /><path d="m398 286 26 15h55" />
+      {hero ? (
+        <g onClick={(event) => {
+          const id = event.target.closest('[data-layer]')?.dataset.layer;
+          if (id) onSelectLayer?.(id);
+        }}>
+          {platform(exploded, activeLayer)}
+          {platformOverlay(exploded, activeLayer, traceFrom)}
         </g>
-        <g fill="#a8cffc"><circle cx="353" cy="78" r="2.6"/><circle cx="150" cy="165" r="2.6"/><circle cx="398" cy="286" r="2.6"/></g>
-        <text x="391" y="49">API gateway</text><text x="46" y="144">Service layer</text><text x="427" y="320">Storage</text>
-      </g>}
+      ) : drawings[variant]()}
     </svg>
   );
 }

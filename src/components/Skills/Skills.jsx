@@ -1,5 +1,5 @@
 const stack = [
-  ['Backend & data', 'Node.js, NestJS, Express, Prisma, PostgreSQL, MongoDB, Redis, and BullMQ.'],
+  ['Backend & data', 'Go (Golang), Node.js, NestJS, Express, Prisma, PostgreSQL, MongoDB, Redis, and BullMQ.'],
   ['Web & mobile', 'TypeScript, React, Next.js, React Native, Expo, and Flutter.'],
   ['Infrastructure', 'Linux, Docker, Nginx, PM2, AWS, Git, and GitHub.'],
 ];
